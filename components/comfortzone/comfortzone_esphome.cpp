@@ -660,6 +660,22 @@ namespace esphome::comfortzone
 #endif
   }
 
+  void ComfortzoneComponent::set_room_temperature(float temp)
+  {
+    if (heatpump_->set_room_temperature(temp))
+      ESP_LOGI(TAG, "Room temperature setting: %.1f SUCCESS", temp);
+    else
+      ESP_LOGE(TAG, "Room temperature setting: %.1f FAILED (%s)", temp, heatpump_->last_message);
+  }
+
+  void ComfortzoneComponent::set_hot_water_temperature(float temp)
+  {
+    if (heatpump_->set_hot_water_temperature(temp))
+      ESP_LOGI(TAG, "Hot water setting: %.1f SUCCESS", temp);
+    else
+      ESP_LOGE(TAG, "Hot water setting: %.1f FAILED (%s)", temp, heatpump_->last_message);
+  }
+
   void ComfortzoneComponent::set_heating_curve(float curve)
   {
 #if HP_PROTOCOL >= 250

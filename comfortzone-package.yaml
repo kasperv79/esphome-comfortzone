@@ -196,3 +196,15 @@ api:
       then:
         - lambda: >-
             id(comfortzone_component)->set_heating_curve(curve);
+    - action: set_room_temperature
+      variables:
+        temperature: float
+      then:
+        - lambda: >-
+            id(comfortzone_component)->set_room_temperature(temperature);
+    - action: set_hot_water_temperature
+      variables:
+        temperature: float
+      then:
+        - lambda: >-
+            id(comfortzone_component)->set_hot_water_temperature(temperature);

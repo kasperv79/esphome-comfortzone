@@ -129,6 +129,8 @@ namespace esphome::comfortzone
     void disable_fireplace_mode();
     void set_holiday_days(int days);       // 0 = off (proto: 2.50)
     void set_heating_curve(float curve);   // e.g. 6.0 (proto: 2.50)
+    void set_room_temperature(float temp);      // rum-setpunkt i °C (10.0-50.0)
+    void set_hot_water_temperature(float temp); // varmtvands-setpunkt i °C (10.0-60.0)
 #endif
 
     void setup() override;
