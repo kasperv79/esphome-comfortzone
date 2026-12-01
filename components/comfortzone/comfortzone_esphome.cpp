@@ -145,7 +145,7 @@ namespace esphome::comfortzone
     }
     else
     {
-      sensor->publish_state(str_sprintf("ukendt (%d)", value));
+      sensor->publish_state("ukendt (" + std::to_string(value) + ")");
     }
   }
 
