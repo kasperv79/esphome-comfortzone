@@ -122,6 +122,33 @@ namespace esphome::comfortzone
     }
   }
 
+  // Blæserhastighed. Med protokol 2.50 (EX35) er værdien 0-baseret: bekræftet på
+  // pumpens panel, at Normal giver 1 og Boost giver 2. Derfor ikke on_speed_sensor_update.
+  static void on_fan_speed_update(byte value, void *context)
+  {
+    if (!context)
+    {
+      return;
+    }
+    auto sensor = (text_sensor::TextSensor *)context;
+    if (value == 0)
+    {
+      sensor->publish_state("low");
+    }
+    else if (value == 1)
+    {
+      sensor->publish_state("normal");
+    }
+    else if (value == 2)
+    {
+      sensor->publish_state("boost");
+    }
+    else
+    {
+      sensor->publish_state(str_sprintf("ukendt (%d)", value));
+    }
+  }
+
   static void on_mode_sensor_update(COMFORTZONE_MODE value, void *context)
   {
     if (!context)
@@ -393,7 +420,7 @@ namespace esphome::comfortzone
 #ifdef USE_TEXT_SENSOR
     status.compressor_activity.subscribe(on_compressor_activity_sensor_update, compressor_activity_);
     status.mode.subscribe(on_mode_sensor_update, mode_);
-    status.fan_speed.subscribe(on_speed_sensor_update, fan_speed_);
+    status.fan_speed.subscribe(on_fan_speed_update, fan_speed_);
     status.hot_water_priority_setting.subscribe(on_speed_sensor_update, hot_water_priority_setting_);
 #endif
 
